@@ -14,6 +14,7 @@ from routes.render import render_bp
 from routes.preview import preview_bp
 from routes.images import images_bp
 from routes.segments import segments_bp
+from routes.broll import broll_bp
 
 app = Flask(__name__)
 CORS(app)
@@ -35,6 +36,10 @@ app.register_blueprint(render_bp, url_prefix='/api/render')
 app.register_blueprint(preview_bp, url_prefix='/api/preview')
 app.register_blueprint(images_bp, url_prefix='/api/images')
 app.register_blueprint(segments_bp, url_prefix='/api/segments')
+app.register_blueprint(broll_bp, url_prefix='/api/broll')
+
+# Ensure B-roll download directory exists
+os.makedirs(os.path.join(os.path.dirname(os.path.dirname(__file__)), 'downloads', 'broll'), exist_ok=True)
 
 
 @app.route('/api/health', methods=['GET'])
